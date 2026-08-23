@@ -1,0 +1,47 @@
+/* 书籍封面 Marker 样式 —— 阶段 3 PoC */
+
+.book-cover {
+  /* 外层：由 MapLibre 通过 transform: translate 定位并跟随地图。
+     此层不加 transition，避免定位更新被缓动 → 缩放/平移时无拖尾。 */
+  width: var(--cover-w);
+  cursor: pointer;
+  user-select: none;
+}
+
+.book-cover__inner {
+  /* 内层：承载 hover 放大及其过渡动画。
+     transition 只作用于此层，不影响外层的定位 transform。 */
+  transition: transform 0.15s ease;
+}
+
+.book-cover:hover .book-cover__inner {
+  /* 悬停轻微放大，提示可交互（缩放的是内层，不影响锚点定位） */
+  transform: scale(1.06);
+}
+
+.book-cover__img {
+  display: block;
+  width: var(--cover-w);
+  height: var(--cover-h);
+  object-fit: cover;
+  border-radius: 3px;
+  background: #e5e5e5; /* 图片加载前 / 失败时的占位底色 */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.book-cover__title {
+  display: block;
+  max-width: var(--cover-w);
+  margin-top: 2px;
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  color: #333;
+  /* 超出两行省略，避免长书名破坏布局 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}

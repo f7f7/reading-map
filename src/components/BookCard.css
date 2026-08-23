@@ -1,0 +1,140 @@
+/* 书籍信息卡片样式 —— 阶段 4
+   共用 index.css 的 --ui-* token，与 CountrySelector 保持统一视觉语言。 */
+
+.book-card {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 50%;
+  /* 固定在屏幕正中：书籍已被移到中心，卡片不随投影漂移，永不出界 */
+  transform: translate(-50%, -50%);
+  width: 260px;
+  max-height: calc(100% - 32px); /* 极矮窗口兜底 */
+  overflow-y: auto;
+  padding: var(--ui-space-4);
+  background: var(--ui-surface);
+  backdrop-filter: var(--ui-backdrop);
+  -webkit-backdrop-filter: var(--ui-backdrop);
+  border: var(--ui-hairline);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-text);
+  /* 出现时从中心轻微淡入 + 放大 */
+  animation: book-card-in 0.18s ease;
+}
+
+@keyframes book-card-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.book-card__body {
+  display: flex;
+  gap: var(--ui-space-4);
+}
+
+.book-card__cover {
+  width: 72px;
+  height: 108px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--ui-radius-sm);
+  background: #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 无封面兜底：灰底 + 居中书名 */
+.book-card__cover--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  background: #ececec;
+  color: var(--ui-text-secondary);
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.book-card__cover--empty span {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.book-card__info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.book-card__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.book-card__author {
+  margin: var(--ui-space-1) 0 0;
+  font-size: 13px;
+  color: var(--ui-text-secondary);
+}
+
+.book-card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-1);
+  margin-top: auto;
+  padding-top: var(--ui-space-2);
+  font-size: 12px;
+  color: var(--ui-text-secondary);
+}
+
+.book-card__country {
+  color: var(--ui-text);
+  font-weight: 500;
+}
+
+.book-card__actions {
+  display: flex;
+  gap: var(--ui-space-2);
+  margin-top: var(--ui-space-4);
+}
+
+.book-card__btn {
+  flex: 1;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ui-accent);
+  background: var(--ui-selected);
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.book-card__btn:hover {
+  background: rgba(0, 113, 227, 0.18);
+}
+
+.book-card__btn--subtle {
+  color: var(--ui-text-secondary);
+  background: var(--ui-hover);
+}
+
+.book-card__btn--subtle:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.book-card__selector {
+  margin-top: var(--ui-space-3);
+}

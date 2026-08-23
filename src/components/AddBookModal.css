@@ -1,0 +1,347 @@
+/* 添加书籍弹窗样式 —— 阶段 5
+   复用 index.css 的 --ui-* token，与 BookCard / CountrySelector / 工具栏统一视觉语言。 */
+
+.add-book-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 84px;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: add-book-fade 0.15s ease;
+}
+
+@keyframes add-book-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.add-book {
+  display: flex;
+  flex-direction: column;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 120px);
+  background: var(--ui-surface-solid);
+  border: var(--ui-hairline);
+  border-radius: var(--ui-radius-lg);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-text);
+  overflow: hidden;
+  animation: add-book-in 0.18s ease;
+}
+
+@keyframes add-book-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* —— 头部 —— */
+.add-book__header {
+  display: flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-3) var(--ui-space-4);
+  border-bottom: var(--ui-hairline);
+}
+
+.add-book__title {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.add-book__back,
+.add-book__close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--ui-text-secondary);
+  background: var(--ui-hover);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.add-book__back {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.add-book__back:hover,
+.add-book__close:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* —— 搜索步骤 —— */
+.add-book__search {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.add-book__input {
+  margin: var(--ui-space-4);
+  margin-bottom: var(--ui-space-2);
+  padding: var(--ui-space-3);
+  font-size: 14px;
+  color: var(--ui-text);
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  outline: none;
+}
+
+.add-book__input:focus {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.add-book__input::placeholder {
+  color: var(--ui-text-secondary);
+}
+
+.add-book__results {
+  flex: 1;
+  min-height: 120px;
+  padding: 0 var(--ui-space-2) var(--ui-space-2);
+  overflow-y: auto;
+}
+
+.add-book__hint {
+  padding: var(--ui-space-5);
+  font-size: 13px;
+  text-align: center;
+  color: var(--ui-text-secondary);
+}
+
+.add-book__hint--sm {
+  padding: var(--ui-space-2) 0 0;
+  text-align: left;
+}
+
+.add-book__state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ui-space-2);
+}
+
+.add-book__retry {
+  padding: var(--ui-space-2) var(--ui-space-4);
+  font-size: 13px;
+  color: var(--ui-accent);
+  background: var(--ui-selected);
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+}
+
+/* —— 搜索结果项 —— */
+.add-book__result {
+  display: flex;
+  gap: var(--ui-space-3);
+  width: 100%;
+  padding: var(--ui-space-2) var(--ui-space-3);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.add-book__result:hover {
+  background: var(--ui-hover);
+}
+
+.add-book__result-cover {
+  width: 40px;
+  height: 60px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #e5e5e5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.add-book__result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.add-book__result-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.add-book__result-author,
+.add-book__result-edition {
+  font-size: 12px;
+  color: var(--ui-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* —— 确认步骤 —— */
+.add-book__confirm {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--ui-space-4);
+  gap: var(--ui-space-4);
+}
+
+.add-book__detail {
+  display: flex;
+  gap: var(--ui-space-4);
+}
+
+.add-book__detail-cover {
+  width: 72px;
+  height: 108px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--ui-radius-sm);
+  background: #e5e5e5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.add-book__detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.add-book__detail-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.add-book__detail-author {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ui-text-secondary);
+}
+
+.add-book__detail-edition {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ui-text-secondary);
+}
+
+/* 无封面占位块 */
+.add-book__cover--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  background: #ececec;
+  color: var(--ui-text-secondary);
+  font-size: 9px;
+  line-height: 1.2;
+  text-align: center;
+  overflow: hidden;
+}
+
+.add-book__cover--empty span {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* —— 定位区域 —— */
+.add-book__location-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.add-book__location-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.add-book__location-value {
+  font-size: 13px;
+  color: var(--ui-accent);
+  font-weight: 500;
+}
+
+.add-book__selector {
+  margin-top: var(--ui-space-3);
+}
+
+/* 确认步骤内的国家选择器占满宽度 */
+.add-book__selector .country-selector {
+  width: 100%;
+  max-height: 220px;
+}
+
+/* —— 底部操作 —— */
+.add-book__actions {
+  display: flex;
+  gap: var(--ui-space-2);
+}
+
+.add-book__btn {
+  flex: 1;
+  padding: var(--ui-space-3);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ui-accent);
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.add-book__btn:hover {
+  background: #005bbf;
+}
+
+.add-book__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.add-book__btn--subtle {
+  flex: 0 0 auto;
+  padding-left: var(--ui-space-5);
+  padding-right: var(--ui-space-5);
+  color: var(--ui-text);
+  background: var(--ui-hover);
+}
+
+.add-book__btn--subtle:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
