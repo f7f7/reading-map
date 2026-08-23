@@ -1,0 +1,35 @@
+.toolbar {
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 10;
+  position: relative;
+}
+
+.toolbar__add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-2);
+  padding: var(--ui-space-2) var(--ui-space-4);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ui-accent);
+  border: none;
+  border-radius: var(--ui-radius-sm);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.toolbar__add:hover {
+  background: #005bbf;
+}
+
+.toolbar__add-icon {
+  font-size: 16px;
+  line-height: 1;
+}
